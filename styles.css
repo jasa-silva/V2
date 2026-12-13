@@ -1,0 +1,1482 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --color-cert-green: var(--cert-green);
+  --color-cert-panel: var(--cert-panel);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-periwinkle: var(--periwinkle);
+  --color-band-dark: var(--band-dark);
+  --color-electric: var(--electric);
+  --shadow-glow: var(--glow);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Inter", ui-sans-serif, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: #0b0f16;
+  --foreground: oklch(0.98 0.003 250);
+  --card: oklch(0.2 0.06 262);
+  --card-foreground: oklch(0.98 0.003 250);
+  --popover: oklch(0.18 0.05 262);
+  --popover-foreground: oklch(0.98 0.003 250);
+  --primary: oklch(0.66 0.15 236);
+  --primary-foreground: oklch(0.12 0.02 262);
+  --primary-deep: oklch(0.66 0.15 236);
+  --secondary: oklch(0.24 0.07 262);
+  --secondary-foreground: oklch(0.98 0.003 250);
+  --muted: oklch(0.2 0.03 262);
+  --muted-foreground: oklch(0.78 0.03 255);
+  --accent: oklch(0.68 0.11 272);
+  --accent-foreground: oklch(0.12 0.02 262);
+  --destructive: oklch(0.68 0.2 25);
+  --destructive-foreground: oklch(0.98 0.003 250);
+  --border: oklch(0.45 0.12 245 / 45%);
+  --input: oklch(0.45 0.1 250 / 60%);
+  --ring: oklch(0.78 0.14 220);
+  --navy: oklch(0.22 0.08 263);
+  --navy-deep: oklch(0.16 0.06 264);
+  --periwinkle: oklch(0.66 0.1 272);
+  --band-dark: oklch(0.34 0.13 264);
+  --electric: oklch(0.72 0.15 228);
+  --cert-green: oklch(0.72 0.17 150);
+  --cert-panel: oklch(0.27 0.005 250);
+  --blue-section: oklch(0.27 0.1 262);
+  --photo-contrast: oklch(0.08 0 0);
+  --glow: 0 0 0 1px color-mix(in oklab, var(--electric) 55%, transparent), 0 0 28px -6px color-mix(in oklab, var(--electric) 55%, transparent);
+  --chart-1: oklch(0.72 0.15 232);
+  --chart-2: oklch(0.66 0.1 272);
+  --chart-3: oklch(0.5 0.12 262);
+  --chart-4: oklch(0.8 0.1 210);
+  --chart-5: oklch(0.6 0.08 250);
+  --sidebar: oklch(0.16 0.06 264);
+  --sidebar-foreground: oklch(0.98 0.003 250);
+  --sidebar-primary: oklch(0.72 0.15 232);
+  --sidebar-primary-foreground: oklch(0.12 0.02 262);
+  --sidebar-accent: oklch(0.24 0.07 262);
+  --sidebar-accent-foreground: oklch(0.98 0.003 250);
+  --sidebar-border: oklch(0.45 0.12 245 / 45%);
+  --sidebar-ring: oklch(0.78 0.14 220);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* Botões de cabeçalho: azul institucional sólido, sem brilho nem sombras, hover discreto */
+@utility btn-solid {
+  background-color: var(--primary-deep);
+  color: var(--primary-foreground);
+  &:hover {
+    background-color: color-mix(in oklab, var(--primary-deep) 80%, var(--foreground));
+  }
+}
+
+@utility panel {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+  border: 1px solid color-mix(in oklab, var(--electric) 45%, transparent);
+  box-shadow: 0 0 32px -12px color-mix(in oklab, var(--electric) 60%, transparent);
+}
+
+
+@utility band-top {
+  background: linear-gradient(90deg, var(--periwinkle), color-mix(in oklab, var(--periwinkle) 70%, var(--band-dark)));
+}
+
+
+
+@utility card-hover {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  &:hover { transform: translateY(-4px); border-color: var(--electric); box-shadow: 0 0 0 1px color-mix(in oklab, var(--electric) 60%, transparent), 0 18px 40px -16px color-mix(in oklab, var(--electric) 70%, transparent); }
+  @media (prefers-reduced-motion: reduce) { &:hover { transform: none; } }
+}
+
+
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-25%); } }
+@utility marquee-track {
+  animation: marquee 45s linear infinite;
+  &[data-paused="true"] { animation-play-state: paused; }
+  &:hover { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+}
+@utility marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+@utility marquee-toggle {
+  @media (prefers-reduced-motion: reduce) { display: none; }
+}
+
+@utility bg-blue-section {
+  background: linear-gradient(180deg, var(--blue-section) 0%, color-mix(in oklab, var(--blue-section) 80%, var(--navy-deep)) 100%);
+}
+
+/* Esbatimento suave entre secções com fotografia e secções azuis */
+@utility fade-from-blue {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--blue-section) 80%, var(--navy-deep)) 0%, transparent 100%);
+}
+@utility fade-to-blue {
+  background: linear-gradient(0deg, var(--blue-section) 0%, transparent 100%);
+}
+
+/* Azul profundo texturizado (metal escovado + grão discreto) para a secção Empresa */
+@utility bg-blue-textured {
+  background:
+    radial-gradient(ellipse 60% 55% at 78% 45%, color-mix(in oklab, var(--electric) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 20%, color-mix(in oklab, var(--band-dark) 45%, transparent), transparent 70%),
+    repeating-linear-gradient(90deg, oklch(1 0 0 / 1.6%) 0px, oklch(1 0 0 / 1.6%) 1px, transparent 1px, transparent 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--navy-deep) 0%, var(--blue-section) 22%, var(--blue-section) 70%, color-mix(in oklab, var(--blue-section) 80%, var(--navy-deep)) 100%);
+}
+
+/* Fundo base contínuo: azul profundo texturizado fixo por trás de toda a página */
+@layer base {
+  body { background: #050505; isolation: isolate; }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg, oklch(1 0 0 / 0.6%) 0px, oklch(1 0 0 / 0.6%) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(45deg, oklch(1 0 0 / 0.35%) 0px, oklch(1 0 0 / 0.35%) 1px, transparent 1px, transparent 5px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      #050505;
+  }
+}
+
+/* Fotografia como janela sobre o fundo azul: bordas esbatidas */
+@utility photo-window {
+  mask-image: linear-gradient(180deg, transparent 0%, black 8%, black 82%, transparent 100%);
+}
+/* Neutral contrast is local to text; photographs retain their original colour. */
+/* Hero: same full-bleed composition on every screen; only spacing adapts. */
+@utility hero-photo { height: 100%; }
+@utility hero-photo-content {
+  padding-block: 112px 88px;
+  text-shadow: 0 2px 10px var(--photo-contrast);
+  & > p { color: var(--foreground); }
+  @media (min-width: 640px) { padding-block: 136px; }
+  @media (min-width: 1024px) { padding-block: 160px; }
+}
+@utility hero-photo-shade { background: rgb(0 0 0 / 0.72); }
+@keyframes ken-burns {
+  0% { transform: scale(1.06) translate3d(0, 0, 0); }
+  100% { transform: scale(1.3) translate3d(-4.5%, -3%, 0); }
+}
+@utility ken-burns {
+  transform-origin: 55% 45%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ken-burns 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+@utility section-photo {
+  height: 340px;
+  @media (min-width: 640px) { height: 100%; max-height: 760px; }
+}
+@utility section-photo-shade {
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--photo-contrast) 28%, transparent) 25%, transparent 58%);
+  @media (min-width: 640px) {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--photo-contrast) 28%, transparent), color-mix(in oklab, var(--photo-contrast) 18%, transparent) 32%, transparent 65%);
+  }
+}
+/* Legibility only on headings that sit directly over a photographic window. */
+@layer base {
+  section:has(> .section-photo) > div:not(.section-photo) > .max-w-3xl {
+    text-shadow: 0 1px 4px var(--photo-contrast), 0 2px 12px var(--photo-contrast);
+    & > p { color: var(--foreground); }
+    & > p:first-child { color: var(--electric); }
+  }
+}
+@utility industrial-photo {
+  filter: brightness(1.2);
+  object-position: center;
+  &[src$="hero.webp"] { object-position: 57% 46%; }
+  &[src$="naval.webp"] { object-position: 63% 48%; }
+  &[src$="reparacao.webp"] { object-position: 66% 45%; }
+  &[src$="civil.webp"] { object-position: 60% 45%; }
+  &[src$="metalo.webp"] { object-position: 58% 55%; }
+  @media (min-width: 640px) { object-position: center; }
+}
+@keyframes photo-drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
+@utility photo-parallax {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    top: -6%; height: 112%;
+    @supports (animation-timeline: view()) {
+      animation: photo-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Mapa «Quem Somos»: fusão com o fundo e câmara animada */
+/* Palco preto sólido do mapa; o degradê só liga o texto ao mapa (topo no mobile, esquerda no desktop). */
+.map-stage { position: relative; isolation: isolate; }
+/* Halo preto radial: funde o mapa circular com o texto e, em baixo, com a secção seguinte, sem arestas. */
+.map-stage::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -12% -14% -22%;
+  background: radial-gradient(closest-side, #000 62%, rgb(0 0 0 / 0.6) 80%, transparent 100%);
+}
+/* Degradê preto cinematográfico por cima da imagem de satélite */
+.map-glow::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 52%, rgb(0 0 0 / 0.55) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.map-camera {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 2.2s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.map-glow { box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9), 0 0 60px -20px color-mix(in oklab, var(--electric) 25%, transparent); }
+.map-flag { animation: map-flag-in 0.8s ease-out both; }
+@keyframes map-flag-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .map-camera { transition: none; }
+  .map-flag { animation: none; }
+}
+
+/* «O nosso compromisso»: fundo preto contínuo a partir do halo do mapa, com saída suave. */
+.commit-stage {
+  background: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
+}
+.commit-stage::before {
+  content: ""; position: absolute; inset: -4rem 0 auto; height: 4rem; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, #000);
+}
+.commit-card { transition: background-color 0.3s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .commit-card, .commit-card * { transition: none; }
+}
+
+/* Compromissos: grelha que dá mais espaço ao cartão ativo (desktop) e revela o painel. */
+.commit-grid { grid-template-columns: minmax(0, 1fr); transition: grid-template-columns 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (min-width: 1024px) {
+  .commit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+  .commit-grid[data-active="0"] { grid-template-columns: 1.9fr 1fr 1fr 1fr; }
+  .commit-grid[data-active="1"] { grid-template-columns: 1fr 1.9fr 1fr 1fr; }
+  .commit-grid[data-active="2"] { grid-template-columns: 1fr 1fr 1.9fr 1fr; }
+  .commit-grid[data-active="3"] { grid-template-columns: 1fr 1fr 1fr 1.9fr; }
+  .commit-card { min-height: 21rem; }
+}
+.commit-card {
+  background: linear-gradient(180deg, oklch(1 0 0 / 2.5%), oklch(1 0 0 / 0.5%));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s, box-shadow 0.6s, background 0.6s;
+}
+.commit-card.is-on {
+  transform: scale(1.015);
+  background: radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--electric) 12%, transparent), transparent 60%), oklch(1 0 0 / 3%);
+  box-shadow: 0 24px 60px -30px color-mix(in oklab, var(--electric) 55%, transparent);
+}
+.commit-bar { transform: scaleX(0); transform-origin: left; transition: transform 0.6s ease; }
+.commit-card.is-on .commit-bar { transform: scaleX(1); }
+.commit-reveal { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s; }
+.commit-card.is-on .commit-reveal { grid-template-rows: 1fr; opacity: 1; }
+@media (min-width: 1024px) {
+  .commit-reveal { flex: 1; align-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .commit-grid, .commit-card, .commit-bar, .commit-reveal { transition: none; }
+  .commit-card.is-on { transform: none; }
+}
+
+/* Pino do globo: ponto com pulso + etiqueta (bandeira e nome) acima, sempre dentro do círculo. */
+.globe-pin { transition: opacity 0.5s ease; will-change: transform; }
+.globe-pin-dot {
+  position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 9999px;
+  background: var(--electric); border: 2px solid #fff; box-shadow: 0 0 0 6px color-mix(in oklab, var(--electric) 30%, transparent), 0 2px 8px rgb(0 0 0 / 0.6);
+}
+.globe-pin-dot::after {
+  content: ""; position: absolute; inset: -8px; border-radius: inherit; border: 1px solid var(--electric);
+  animation: pin-pulse 1.8s ease-out infinite;
+}
+@keyframes pin-pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.globe-pin-label {
+  position: absolute; left: 0; bottom: 18px; translate: -50% 0;
+  display: flex; align-items: center; gap: 0.55rem; white-space: nowrap;
+  padding: 0.35rem 0.75rem 0.35rem 0.45rem; border-radius: 9999px;
+  background: rgb(0 0 0 / 0.72); border: 1px solid rgb(255 255 255 / 0.14); backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.8);
+  animation: map-flag-in 0.6s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-pin-dot::after, .globe-pin-label { animation: none; }
+}
+
+
+/* Fundo preto texturizado para as secções de reforço e recrutamento. */
+@utility bg-black-textured {
+  background-color: #050505;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.45%) 0px, rgb(255 255 255 / 0.45%) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(145deg, rgb(255 255 255 / 0.25%) 0px, rgb(255 255 255 / 0.25%) 1px, transparent 1px, transparent 6px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.reinforcement-photo .section-photo img,
+.recruitment-photo .section-photo img { opacity: 0.38; }
+.reinforcement-photo .section-photo-shade,
+.recruitment-photo .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.58) 58%, rgb(0 0 0 / 0.78));
+}
+
+
+/* Fotografias mais discretas: imagem presente, mas subordinada ao conteúdo. */
+.areas-photo .section-photo img { opacity: 0.28; }
+.areas-photo .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.76), rgb(0 0 0 / 0.58) 52%, rgb(0 0 0 / 0.72));
+}
+/* Recrutamento: fotografia de fundo com 80% de opacidade. */
+.recruitment-photo .section-photo img { opacity: 0.8; }
+.recruitment-photo .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.58), rgb(0 0 0 / 0.38) 56%, rgb(0 0 0 / 0.56));
+}
+
+/* Secção 3: movimento subtil, profundidade e resposta visual ao abrir cada etapa. */
+.reinforcement-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 50% at 50% 48%, color-mix(in oklab, var(--electric) 9%, transparent), transparent 72%);
+  opacity: 0.7;
+  animation: reinforcement-aura 9s ease-in-out infinite alternate;
+}
+@keyframes reinforcement-aura {
+  from { opacity: 0.28; transform: scale(0.94); }
+  to { opacity: 0.8; transform: scale(1.06); }
+}
+.reinforcement-step {
+  position: relative;
+  isolation: isolate;
+  transition: background-color 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+  animation: reinforcement-rise 0.75s both;
+}
+.reinforcement-step:nth-child(2) { animation-delay: 90ms; }
+.reinforcement-step:nth-child(3) { animation-delay: 180ms; }
+.reinforcement-step:nth-child(4) { animation-delay: 270ms; }
+@keyframes reinforcement-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reinforcement-step::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--electric);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s ease;
+}
+.reinforcement-step:hover,
+.reinforcement-step[open] {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--electric) 11%, #080b10), rgb(255 255 255 / 2%));
+  border-color: color-mix(in oklab, var(--electric) 55%, transparent);
+  box-shadow: 0 18px 42px -28px color-mix(in oklab, var(--electric) 75%, transparent);
+  transform: translateY(-5px);
+}
+.reinforcement-step:hover::before,
+.reinforcement-step[open]::before { transform: scaleY(1); }
+.reinforcement-step[open] > p { animation: reinforcement-copy-in 0.4s ease both; }
+@keyframes reinforcement-copy-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Secção 4: etapas com leitura mais clara e uma linha de progresso animada. */
+.recruitment-section ol { isolation: isolate; }
+.recruitment-section ol::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--electric), color-mix(in oklab, var(--electric) 8%, transparent));
+  transform-origin: top;
+  animation: recruitment-line 2.2s ease-out both;
+}
+@keyframes recruitment-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.recruitment-step {
+  padding: 1.15rem 1.1rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  background: linear-gradient(145deg, rgb(8 12 18 / 0.82), rgb(4 6 10 / 0.58));
+  box-shadow: 0 16px 38px -30px rgb(0 0 0 / 0.9);
+  backdrop-filter: blur(5px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+  animation: recruitment-step-in 0.8s both;
+}
+.recruitment-step:nth-child(2) { animation-delay: 140ms; }
+.recruitment-step:nth-child(3) { animation-delay: 280ms; }
+@keyframes recruitment-step-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.recruitment-step:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in oklab, var(--electric) 58%, transparent);
+  background: linear-gradient(145deg, rgb(9 18 29 / 0.94), rgb(4 7 12 / 0.82));
+  box-shadow: 0 22px 48px -28px color-mix(in oklab, var(--electric) 55%, transparent);
+}
+.recruitment-step > span:first-child {
+  box-shadow: 0 0 0 5px rgb(0 0 0 / 0.72), 0 0 18px color-mix(in oklab, var(--electric) 55%, transparent);
+}
+@media (min-width: 768px) {
+  .recruitment-section ol::before { left: 0; right: 0; top: -1px; bottom: auto; width: auto; height: 2px; transform-origin: left; }
+  .recruitment-step { min-height: 15rem; padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reinforcement-section::before, .reinforcement-step, .reinforcement-step[open] > p,
+  .recruitment-section ol::before, .recruitment-step { animation: none; }
+  .reinforcement-step, .recruitment-step { transition: none; }
+  .reinforcement-step:hover, .reinforcement-step[open], .recruitment-step:hover { transform: none; }
+}
+
+
+/* Transição mais compacta entre Reforço Externo e Recrutamento. */
+.reinforcement-section { padding-bottom: 2.75rem; }
+.recruitment-section { padding-top: 2.75rem; }
+@media (min-width: 640px) {
+  .reinforcement-section { padding-bottom: 3.5rem; }
+  .recruitment-section { padding-top: 3.5rem; }
+}
+
+/* Recrutamento: três etapas em cartões de processo, sem a antiga timeline vertical. */
+.recruitment-flow { align-items: stretch; }
+.recruitment-flow::before { display: none; }
+.recruitment-flow .recruitment-step {
+  min-height: 0;
+  padding: 1.4rem 1.35rem 1.5rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-top: 2px solid color-mix(in oklab, var(--electric) 72%, transparent);
+  background: linear-gradient(155deg, rgb(13 20 30 / 0.9), rgb(5 7 11 / 0.78));
+  backdrop-filter: blur(7px);
+}
+.recruitment-flow .recruitment-step::after {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  top: 1.15rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid color-mix(in oklab, var(--electric) 45%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--electric) 16%, transparent), transparent 70%);
+  opacity: 0.8;
+}
+.recruitment-flow .recruitment-step > div:first-of-type {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--electric) 32%, transparent);
+  background: rgb(0 0 0 / 0.42);
+}
+.recruitment-flow .recruitment-step h3 { max-width: 16rem; }
+.recruitment-flow .recruitment-step p { max-width: 34ch; }
+@media (min-width: 768px) {
+  .recruitment-flow .recruitment-step { min-height: 16rem; padding: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recruitment-flow .recruitment-step { animation: none; }
+}
+
+
+/* Em mobile, a fotografia acompanha toda a altura da secção, não apenas o topo. */
+.section-photo {
+  height: 100%;
+  max-height: none;
+}
+.section-photo img {
+  min-height: 100%;
+  object-fit: cover;
+}
+
+
+/* Secção 5 — compromisso apresentado num formato mais leve e harmonioso. */
+.guarantee-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.guarantee-flow > * {
+  min-height: 14rem;
+  border: 1px solid rgba(255,255,255,.09);
+  border-top: 2px solid rgba(35,145,255,.72);
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, rgba(15,20,29,.92), rgba(5,8,13,.82));
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+.guarantee-flow > *:hover {
+  transform: translateY(-4px);
+  border-color: rgba(35,145,255,.48);
+  background: linear-gradient(145deg, rgba(19,29,43,.96), rgba(5,8,13,.9));
+}
+@media (max-width: 639px) {
+  .guarantee-flow > * { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guarantee-flow > * { transition: none; }
+  .guarantee-flow > *:hover { transform: none; }
+}
+
+
+/* Fundo fotográfico visível na secção Onde Atuamos, com contraste controlado. */
+.areas-photo-layer { z-index: 0; }
+.areas-photo-layer img { opacity: 0.38; object-position: center; }
+.areas-photo-layer .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.62)), linear-gradient(0deg, rgb(0 0 0 / 0.68), rgb(0 0 0 / 0.38));
+}
+@media (max-width: 639px) {
+  #recrutamento { padding-bottom: 2.5rem !important; }
+  #garantia { padding-top: 2.5rem !important; }
+}
+
+
+/* Mobile: força a fotografia a preencher a secção inteira e mantém-na acima do fundo preto. */
+#areas { position: relative; isolation: isolate; }
+#areas > .areas-photo-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  width: 100%;
+  height: 100% !important;
+  max-height: none !important;
+  display: block;
+}
+#areas > .areas-photo-layer img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  opacity: 0.48 !important;
+  object-fit: cover !important;
+  object-position: 58% center !important;
+  filter: brightness(0.82) !important;
+}
+#areas > .areas-photo-layer .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.54)), linear-gradient(0deg, rgb(0 0 0 / 0.66), rgb(0 0 0 / 0.42)) !important;
+}
+@media (max-width: 639px) {
+  #areas > .areas-photo-layer img { object-position: 62% center !important; }
+}
+
+
+/* Especialidades: seleção única e fotografia com espaço reservado. */
+.specialties-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.specialties-option {
+  display: flex; align-items: center; gap: .65rem; min-width: 0; min-height: 3.5rem;
+  padding: .8rem .9rem; text-align: left; text-transform: uppercase; font-weight: 600;
+  font-size: 1rem; line-height: 1.2; letter-spacing: .02em; cursor: pointer;
+  color: var(--foreground); background: color-mix(in oklab, var(--background) 94%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.specialties-option svg { color: var(--muted-foreground); }
+.specialties-option:hover { border-color: var(--electric); }
+.specialties-option[aria-pressed="true"] {
+  color: var(--electric); border-color: var(--electric);
+  background: color-mix(in oklab, var(--electric) 12%, var(--background));
+  box-shadow: inset 0 -2px 0 var(--electric);
+}
+.specialties-option[aria-pressed="true"] svg { color: var(--electric); }
+.specialties-option:focus-visible { outline: 2px solid var(--electric); outline-offset: 3px; }
+.specialties-feature {
+  display: grid; min-width: 0; overflow: hidden; background: var(--background);
+  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);
+}
+.specialties-feature-photo { aspect-ratio: 16 / 10; min-width: 0; overflow: hidden; }
+.specialties-feature-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.specialties-feature-copy { display: flex; align-items: center; min-width: 0; min-height: 21rem; padding: 1.5rem; }
+.specialties-feature-content { animation: specialties-content-in .2s ease; }
+@keyframes specialties-content-in { from { opacity: .65; } to { opacity: 1; } }
+@media (min-width: 640px) {
+  .specialties-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .specialties-feature-copy { padding: 2rem; }
+}
+@media (min-width: 1024px) {
+  .specialties-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .specialties-feature { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .specialties-feature-photo { aspect-ratio: auto; min-height: 25rem; }
+  .specialties-feature-copy { padding: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specialties-option { transition: none; }
+  .specialties-feature-content { animation: none; }
+}
+
+/* Fotografia de fundo existente: preservar o tratamento visual. */
+.specialties-section { background: #0b0f16; }
+.specialties-backdrop { z-index: 0; opacity: .58; }
+.specialties-backdrop img { opacity: .32; filter: brightness(.72); }
+.specialties-backdrop .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .78), rgb(0 0 0 / .58) 58%, rgb(0 0 0 / .76));
+}
+.specialties-showcase { box-shadow: 0 28px 80px -42px rgb(0 0 0 / .95); }
+.specialty-tab { background: rgb(0 0 0 / .35); }
+.specialty-tab:hover, .specialty-tab.is-active {
+  background: linear-gradient(100deg, color-mix(in oklab, var(--electric) 17%, #05080d), rgb(255 255 255 / .025));
+}
+.specialty-tab.is-active { box-shadow: inset 3px 0 0 var(--electric); }
+.specialty-tab.is-active > span:first-child { color: var(--electric); }
+.specialty-photo img { opacity: .82; transition: opacity .45s ease, transform 1.2s ease; }
+.specialty-detail { animation: specialty-in .45s ease both; }
+@keyframes specialty-in { from { opacity: .55; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 639px) {
+  .specialty-tab { min-height: 5.2rem; padding: .8rem .7rem; gap: .55rem; }
+  .specialty-tab > span:first-child { font-size: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specialty-detail { animation: none; }
+  .specialty-photo img { transition: none; }
+}
+
+
+/* Especialidades — fundo mais luminoso e interação em acordeão. */
+.specialties-section { background: #05080e; }
+.specialties-backdrop {
+  position: absolute !important; inset: 0 !important; z-index: 0 !important;
+  width: 100%; height: 100% !important; max-height: none !important;
+  opacity: 1 !important; mask-image: none !important;
+}
+.specialties-backdrop img {
+  position: absolute !important; inset: 0 !important; width: 100% !important;
+  height: 100% !important; min-height: 100% !important; object-fit: cover !important;
+  object-position: 58% center !important; opacity: .68 !important;
+  filter: brightness(1.12) saturate(.9) !important;
+  animation: ken-burns 28s ease-in-out infinite alternate !important;
+}
+.specialties-backdrop .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .48), rgb(0 0 0 / .3) 52%, rgb(0 0 0 / .48)) !important;
+}
+.specialties-accordion { align-items: start; }
+.specialty-item {
+  overflow: hidden; border: 1px solid rgb(255 255 255 / .18);
+  background: rgb(3 8 15 / .78); backdrop-filter: blur(7px);
+  transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.specialty-item[open] {
+  border-color: color-mix(in oklab, var(--electric) 72%, white);
+  background: rgb(3 8 15 / .92);
+  box-shadow: 0 18px 48px -30px color-mix(in oklab, var(--electric) 75%, transparent);
+}
+.specialty-trigger::-webkit-details-marker { display: none; }
+.specialty-plus { transition: transform .3s ease, background .3s ease, color .3s ease; }
+.specialty-item[open] .specialty-plus { transform: rotate(45deg); background: var(--electric); color: #0b0f16; }
+.specialty-panel { border-top: 1px solid rgb(255 255 255 / .12); animation: specialty-in .35s ease both; }
+.specialty-accordion-photo img { opacity: .88; transition: transform 1.2s ease; }
+.specialty-item[open] .specialty-accordion-photo img { transform: scale(1.035); }
+@media (max-width: 639px) {
+  .specialties-backdrop img { object-position: 62% center !important; }
+  .specialty-trigger { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specialties-backdrop img { animation: none !important; }
+  .specialty-panel { animation: none; }
+  .specialty-plus, .specialty-accordion-photo img { transition: none; }
+}
+
+
+/* Mobile: lista compacta; cada especialidade abre a sua foto e descrição ao toque. */
+@media (max-width: 639px) {
+  .specialties-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .specialties-accordion { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .specialty-item { border-radius: .55rem; }
+  .specialty-trigger { min-height: 4.5rem; padding: .9rem 1rem; }
+  .specialty-trigger > span:first-child { font-size: .72rem; }
+  .specialty-trigger .specialty-plus { width: 2rem; height: 2rem; flex: 0 0 2rem; }
+  .specialty-panel { display: flex; flex-direction: column; }
+  .specialty-panel > div:first-child { order: 2; padding: 1rem 1rem 1.15rem; }
+  .specialty-panel > .specialty-accordion-photo { order: 1; min-height: 0; height: 11.5rem; }
+  .specialty-panel p { font-size: .875rem; line-height: 1.55; }
+  .specialty-panel .mt-6 { margin-top: 1rem; }
+  .specialty-panel a { width: 100%; justify-content: center; }
+}
+
+
+/* Ajuste de luminosidade: deixar visível a ação nas fotografias de Especialidades e Onde Atuamos. */
+#areas > .areas-photo-layer img {
+  opacity: .82 !important;
+  filter: brightness(1.18) saturate(1.12) contrast(1.04) !important;
+}
+#areas > .areas-photo-layer .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .34), rgb(0 0 0 / .22) 52%, rgb(0 0 0 / .36)), linear-gradient(0deg, rgb(0 0 0 / .30), rgb(0 0 0 / .16)) !important;
+}
+.specialties-backdrop img {
+  opacity: .9 !important;
+  filter: brightness(1.24) saturate(1.12) contrast(1.05) !important;
+}
+.specialties-backdrop .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .28), rgb(0 0 0 / .16) 52%, rgb(0 0 0 / .30)) !important;
+}
+@media (max-width: 639px) {
+  #areas > .areas-photo-layer img { opacity: .86 !important; }
+  .specialties-backdrop img { opacity: .92 !important; }
+}
+
+
+/* Especialidades: retirar a fotografia naval do primeiro item e tornar o fundo mais claro. */
+.specialties-backdrop img {
+  opacity: .94 !important;
+  filter: brightness(1.42) saturate(1.16) contrast(1.06) !important;
+}
+.specialties-backdrop .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .18), rgb(0 0 0 / .10) 52%, rgb(0 0 0 / .22)) !important;
+}
+@media (max-width: 639px) {
+  .specialties-backdrop img { opacity: .96 !important; }
+}
+
+/* Especialidades: fotografia de fundo com 60% de opacidade. */
+.specialties-backdrop img {
+  opacity: .6 !important;
+  filter: brightness(1.2) !important;
+}
+.specialties-backdrop .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .48), rgb(0 0 0 / .34) 56%, rgb(0 0 0 / .5)) !important;
+}
+
+/* A partir de "Onde Atuamos": todas as fotografias de fundo com 85% de opacidade. */
+#areas > .areas-photo-layer img,
+.recruitment-photo .section-photo img,
+.specialties-backdrop img {
+  opacity: .85 !important;
+}
+#areas > .areas-photo-layer .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .38), rgb(0 0 0 / .24) 52%, rgb(0 0 0 / .4)), linear-gradient(0deg, rgb(0 0 0 / .34), rgb(0 0 0 / .18)) !important;
+}
+.recruitment-photo .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .58), rgb(0 0 0 / .4) 56%, rgb(0 0 0 / .56)) !important;
+}
+.specialties-backdrop .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .38), rgb(0 0 0 / .24) 52%, rgb(0 0 0 / .4)) !important;
+}
+
+/* Especialidades: reforçar a sombra para reduzir a luminosidade do fundo. */
+.specialties-backdrop .section-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .72), rgb(0 0 0 / .62) 52%, rgb(0 0 0 / .74)) !important;
+}
+
+
+/* Recrutamento: fotografia mais escura e integrada por degradê com as secções vizinhas. */
+.recruitment-photo .section-photo {
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(0 0 0 / .55) 7%,
+    #000 19%,
+    #000 72%,
+    rgb(0 0 0 / .72) 88%,
+    transparent 100%
+  ) !important;
+}
+.recruitment-photo .section-photo img {
+  opacity: .72 !important;
+  filter: brightness(.58) saturate(.82) contrast(1.08) !important;
+}
+.recruitment-photo .section-photo-shade {
+  background:
+    linear-gradient(180deg, #0b0f16 0%, rgb(5 5 5 / .72) 10%, transparent 34%, transparent 66%, rgb(5 5 5 / .72) 90%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(0 0 0 / .72), rgb(0 0 0 / .48) 52%, rgb(0 0 0 / .72)) !important;
+}
+@media (max-width: 639px) {
+  .recruitment-photo .section-photo img {
+    opacity: .68 !important;
+    filter: brightness(.52) saturate(.78) contrast(1.08) !important;
+  }
+}
+
+
+/* Recrutamento: escurecimento adicional e transição contínua para Garantia / Próximos Passos. */
+.recruitment-photo {
+  background: #0b0f16 !important;
+}
+.recruitment-photo .section-photo {
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 54%,
+    rgb(0 0 0 / .82) 70%,
+    rgb(0 0 0 / .42) 84%,
+    transparent 100%
+  ) !important;
+}
+.recruitment-photo .section-photo img {
+  opacity: .62 !important;
+  filter: brightness(.38) saturate(.72) contrast(1.12) !important;
+}
+.recruitment-photo .section-photo-shade {
+  background:
+    linear-gradient(180deg,
+      rgb(5 5 5 / .34) 0%,
+      rgb(5 5 5 / .46) 36%,
+      rgb(5 5 5 / .76) 68%,
+      #0b0f16 100%
+    ),
+    linear-gradient(90deg,
+      rgb(0 0 0 / .78),
+      rgb(0 0 0 / .62) 52%,
+      rgb(0 0 0 / .8)
+    ) !important;
+}
+#garantia {
+  position: relative;
+  background: linear-gradient(180deg, #0b0f16 0%, #0b0f16 100%) !important;
+  margin-top: -1px;
+}
+@media (max-width: 639px) {
+  .recruitment-photo .section-photo img {
+    opacity: .58 !important;
+    filter: brightness(.34) saturate(.68) contrast(1.12) !important;
+  }
+}
+
+
+/* Fotografias de fundo: opacidade uniforme e luminosidade equilibrada nas secções com imagem. */
+#areas > .areas-photo-layer img,
+.recruitment-photo .section-photo img,
+.specialties-backdrop img {
+  opacity: .85 !important;
+  filter: brightness(.72) saturate(.9) contrast(1.04) !important;
+}
+
+/* Recrutamento: recuperar detalhe da fotografia e fundir os limites com as secções vizinhas. */
+.recruitment-photo {
+  background: #0b0f16 !important;
+}
+.recruitment-photo .section-photo {
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(0 0 0 / .48) 8%,
+    #000 21%,
+    #000 66%,
+    rgb(0 0 0 / .82) 82%,
+    transparent 100%
+  ) !important;
+}
+.recruitment-photo .section-photo img {
+  filter: brightness(.72) saturate(.9) contrast(1.04) !important;
+}
+.recruitment-photo .section-photo-shade {
+  background:
+    linear-gradient(180deg,
+      #0b0f16 0%,
+      rgb(5 5 5 / .62) 12%,
+      rgb(5 5 5 / .12) 36%,
+      rgb(5 5 5 / .18) 62%,
+      rgb(5 5 5 / .72) 86%,
+      #0b0f16 100%
+    ),
+    linear-gradient(90deg,
+      rgb(0 0 0 / .56),
+      rgb(0 0 0 / .34) 52%,
+      rgb(0 0 0 / .58)
+    ) !important;
+}
+
+/* As secções com fotografia usam a mesma transição escura nas extremidades. */
+#areas > .areas-photo-layer {
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%) !important;
+}
+#areas > .areas-photo-layer .section-photo-shade,
+.specialties-backdrop .section-photo-shade {
+  background:
+    linear-gradient(180deg, #0b0f16 0%, rgb(5 5 5 / .12) 24%, rgb(5 5 5 / .18) 72%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(0 0 0 / .56), rgb(0 0 0 / .34) 52%, rgb(0 0 0 / .58)) !important;
+}
+@media (max-width: 639px) {
+  .recruitment-photo .section-photo img {
+    filter: brightness(.68) saturate(.88) contrast(1.04) !important;
+  }
+}
+
+
+/* Especialidades: acordeão tátil em ecrãs pequenos, mantendo o seletor visual em desktop. */
+.specialties-mobile-list { display: none; }
+@media (max-width: 767px) {
+  .specialties-desktop { display: none; }
+  .specialties-mobile-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .7rem;
+    margin-top: 1.5rem;
+  }
+  .specialty-mobile-item {
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / .15);
+    border-radius: .7rem;
+    background: rgb(5 10 18 / .88);
+    transition: border-color .22s ease, background .22s ease;
+  }
+  .specialty-mobile-item[open] {
+    border-color: color-mix(in oklab, var(--electric) 72%, white);
+    background: rgb(5 10 18 / .96);
+    box-shadow: 0 12px 32px -24px color-mix(in oklab, var(--electric) 75%, transparent);
+  }
+  .specialty-mobile-trigger {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    min-height: 4.8rem;
+    padding: .8rem .95rem;
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .specialty-mobile-trigger::-webkit-details-marker { display: none; }
+  .specialty-mobile-trigger:focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: -3px;
+  }
+  .specialty-mobile-icon {
+    display: grid;
+    width: 2.7rem;
+    height: 2.7rem;
+    flex: 0 0 2.7rem;
+    place-items: center;
+    border: 1px solid color-mix(in oklab, var(--electric) 58%, transparent);
+    color: var(--electric);
+    background: color-mix(in oklab, var(--electric) 9%, transparent);
+  }
+  .specialty-mobile-icon svg { width: 1.25rem; height: 1.25rem; }
+  .specialty-mobile-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: .94rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+  .specialty-mobile-role {
+    display: block;
+    margin-top: .25rem;
+    color: var(--electric);
+    font-size: .67rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .specialty-mobile-chevron {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: 0 0 1.15rem;
+    color: var(--electric);
+    transition: transform .22s ease;
+  }
+  .specialty-mobile-item[open] .specialty-mobile-chevron { transform: rotate(180deg); }
+  .specialty-mobile-panel {
+    border-top: 1px solid rgb(255 255 255 / .1);
+    animation: specialty-in .25s ease both;
+  }
+  .specialty-mobile-photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #080d15;
+  }
+  .specialty-mobile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .specialty-mobile-panel p {
+    padding: 1rem 1rem 1.1rem;
+    color: var(--muted-foreground);
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+}
+@media (min-width: 768px) {
+  .specialties-mobile-list { display: none; }
+  .specialties-desktop { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specialty-mobile-item, .specialty-mobile-chevron { transition: none; }
+  .specialty-mobile-panel { animation: none; }
+}
+
+
+/* Compromisso: cartões editoriais com hierarquia clara e resposta visual ao toque. */
+.commitment-section {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, color-mix(in oklab, var(--electric) 10%, transparent), transparent 72%),
+    linear-gradient(180deg, #05080e 0%, #070b12 52%, #0b0f16 100%);
+}
+.commitment-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 12% 5%;
+  pointer-events: none;
+  opacity: .16;
+  background-image: linear-gradient(90deg, transparent 49.8%, rgb(255 255 255 / .12) 50%, transparent 50.2%), linear-gradient(0deg, transparent 49.8%, rgb(255 255 255 / .1) 50%, transparent 50.2%);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
+}
+.commitment-card {
+  border-color: rgb(255 255 255 / .13);
+  background: linear-gradient(155deg, rgb(17 25 37 / .94), rgb(5 8 14 / .96));
+  box-shadow: 0 16px 42px -34px rgb(0 0 0 / .95);
+  -webkit-tap-highlight-color: transparent;
+}
+.commitment-card:hover {
+  border-color: color-mix(in oklab, var(--electric) 58%, transparent);
+  transform: translateY(-3px);
+}
+.commitment-card.is-active {
+  border-color: color-mix(in oklab, var(--electric) 78%, white);
+  background: linear-gradient(155deg, rgb(13 33 53 / .96), rgb(5 10 18 / .98));
+  box-shadow: 0 20px 50px -30px color-mix(in oklab, var(--electric) 55%, transparent), inset 0 1px 0 rgb(255 255 255 / .06);
+}
+.commitment-card:focus-visible {
+  outline: 2px solid var(--electric);
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .commitment-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .commitment-grid { gap: .7rem; }
+  .commitment-card { min-height: 0; padding: 1.1rem; border-radius: .6rem; }
+  .commitment-card > span:nth-of-type(2) { margin-top: 1rem; width: 2.65rem; height: 2.65rem; }
+  .commitment-card > span:nth-of-type(3) { margin-top: .9rem; font-size: 1rem; }
+  .commitment-card > span:nth-of-type(4) { margin-top: .55rem; font-size: .82rem; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .commitment-card, .commitment-card * { transition: none !important; }
+  .commitment-card:hover { transform: none; }
+}
+
+
+/* Fotografias de fundo: recuperar luminosidade e detalhe sem perder contraste do texto. */
+#inicio .hero-photo > img {
+  filter: brightness(1.12) saturate(1.04) !important;
+}
+#inicio .hero-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .48), rgb(0 0 0 / .38) 52%, rgb(0 0 0 / .48)) !important;
+}
+#areas > .areas-photo-layer img,
+.recruitment-photo .section-photo img,
+.specialties-backdrop img {
+  filter: brightness(1.08) saturate(1.02) contrast(1.02) !important;
+}
+#areas > .areas-photo-layer .section-photo-shade {
+  background:
+    linear-gradient(180deg, #0b0f16 0%, rgb(5 5 5 / .08) 24%, rgb(5 5 5 / .12) 72%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(0 0 0 / .34), rgb(0 0 0 / .20) 52%, rgb(0 0 0 / .36)) !important;
+}
+.recruitment-photo .section-photo-shade {
+  background:
+    linear-gradient(180deg, #0b0f16 0%, rgb(5 5 5 / .38) 12%, rgb(5 5 5 / .06) 36%, rgb(5 5 5 / .12) 62%, rgb(5 5 5 / .48) 86%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(0 0 0 / .42), rgb(0 0 0 / .24) 52%, rgb(0 0 0 / .44)) !important;
+}
+.specialties-backdrop .section-photo-shade {
+  background:
+    linear-gradient(180deg, #0b0f16 0%, rgb(5 5 5 / .08) 24%, rgb(5 5 5 / .12) 72%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(0 0 0 / .34), rgb(0 0 0 / .20) 52%, rgb(0 0 0 / .36)) !important;
+}
+
+/* Garantia: cartões selecionáveis com detalhe contextual e feedback tátil. */
+.guarantee-flow > .guarantee-card {
+  min-height: 15rem;
+  border: 1px solid rgb(255 255 255 / .12);
+  border-top: 2px solid rgb(35 145 255 / .62);
+  border-radius: .75rem;
+  background: linear-gradient(145deg, rgb(15 20 29 / .94), rgb(5 8 13 / .9));
+  cursor: pointer;
+}
+.guarantee-flow > .guarantee-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(35 145 255 / .58);
+  background: linear-gradient(145deg, rgb(19 29 43 / .98), rgb(5 8 13 / .94));
+}
+.guarantee-flow > .guarantee-card.is-active {
+  border-color: color-mix(in oklab, var(--electric) 78%, white);
+  border-top-color: var(--electric);
+  background: linear-gradient(145deg, rgb(13 35 58 / .96), rgb(5 10 18 / .98));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 18px 42px -30px color-mix(in oklab, var(--electric) 75%, transparent);
+}
+.guarantee-detail { animation: specialty-in .3s ease both; }
+@media (max-width: 639px) {
+  .guarantee-flow > .guarantee-card { min-height: 13rem; padding: 1rem; }
+  .guarantee-flow > .guarantee-card > span:nth-child(2) { font-size: .95rem; }
+  .guarantee-detail { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guarantee-flow > .guarantee-card { transition: none; }
+  .guarantee-flow > .guarantee-card:hover { transform: none; }
+  .guarantee-detail { animation: none; }
+}
+
+
+/* Fotografias de fundo: ligeiramente mais escuras, mantendo os detalhes visíveis. */
+#inicio .hero-photo > img {
+  filter: brightness(1.02) saturate(1.02) !important;
+}
+#inicio .hero-photo-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / .54), rgb(0 0 0 / .44) 52%, rgb(0 0 0 / .54)) !important;
+}
+#areas > .areas-photo-layer img,
+.recruitment-photo .section-photo img,
+.specialties-backdrop img {
+  filter: brightness(.92) saturate(.98) contrast(1.02) !important;
+}
+#areas > .areas-photo-layer .section-photo-shade,
+.specialties-backdrop .section-photo-shade {
+  background:
+    linear-gradient(180deg, #0b0f16 0%, rgb(5 5 5 / .16) 24%, rgb(5 5 5 / .20) 72%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(0 0 0 / .42), rgb(0 0 0 / .28) 52%, rgb(0 0 0 / .44)) !important;
+}
+.recruitment-photo .section-photo-shade {
+  background:
+    linear-gradient(180deg, #0b0f16 0%, rgb(5 5 5 / .44) 12%, rgb(5 5 5 / .12) 36%, rgb(5 5 5 / .18) 62%, rgb(5 5 5 / .54) 86%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(0 0 0 / .50), rgb(0 0 0 / .32) 52%, rgb(0 0 0 / .52)) !important;
+}
+
+/* Garantia: navegação por compromissos redesenhada para toque e leitura em mobile. */
+.guarantee-experience { display: grid; gap: 1rem; }
+.guarantee-selector { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.guarantee-tab {
+  display: flex; min-width: 0; align-items: flex-start; gap: .85rem; padding: 1.15rem;
+  border: 1px solid rgb(255 255 255 / .12); border-radius: .7rem;
+  background: linear-gradient(145deg, rgb(15 20 29 / .9), rgb(5 8 13 / .88));
+  text-align: left; cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.guarantee-tab:hover { border-color: rgb(35 145 255 / .55); transform: translateY(-2px); }
+.guarantee-tab.is-active { border-color: var(--electric); background: linear-gradient(145deg, rgb(10 40 66 / .94), rgb(5 12 22 / .96)); box-shadow: inset 0 0 0 1px rgb(35 145 255 / .12); }
+.guarantee-tab-icon { display: grid; width: 2.65rem; height: 2.65rem; flex: 0 0 2.65rem; place-items: center; border: 1px solid rgb(35 145 255 / .5); color: var(--electric); }
+.guarantee-tab-icon svg { width: 1.25rem; height: 1.25rem; }
+.guarantee-tab-copy { display: grid; gap: .35rem; min-width: 0; }
+.guarantee-tab-number,.guarantee-panel-kicker,.guarantee-panel-count { color: var(--electric); font: 700 .62rem/1.3 var(--font-display); letter-spacing: .16em; text-transform: uppercase; }
+.guarantee-tab-title { font: 700 .86rem/1.25 var(--font-display); text-transform: uppercase; }
+.guarantee-tab-summary { color: var(--muted-foreground); font-size: .75rem; line-height: 1.45; }
+.guarantee-tab-arrow { margin-left: auto; color: var(--electric); font-size: 1.35rem; line-height: 1; }
+.guarantee-panel { min-width: 0; padding: 1.5rem; border: 1px solid rgb(35 145 255 / .3); border-left: 3px solid var(--electric); border-radius: .7rem; background: linear-gradient(120deg, rgb(10 22 36 / .94), rgb(5 8 14 / .96)); }
+.guarantee-panel-top { display: flex; justify-content: space-between; gap: 1rem; }
+.guarantee-points li { display: flex; gap: .65rem; color: var(--foreground); }
+.guarantee-point-mark { color: var(--electric); font-weight: 800; }
+.guarantee-progress { height: 3px; overflow: hidden; background: rgb(255 255 255 / .1); }
+.guarantee-progress span { display: block; height: 100%; background: var(--electric); transition: width .25s ease; }
+.guarantee-next { display: inline-flex; align-items: center; gap: .65rem; padding: .7rem .9rem; border: 1px solid rgb(35 145 255 / .5); color: var(--foreground); font: 700 .68rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.guarantee-next:hover { background: var(--electric); color: #05080e; }
+@media (max-width: 767px) {
+  .guarantee-section { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+  .guarantee-selector { grid-template-columns: minmax(0,1fr); gap: .55rem; }
+  .guarantee-tab { align-items: center; padding: .85rem; gap: .75rem; border-radius: .55rem; }
+  .guarantee-tab-icon { width: 2.45rem; height: 2.45rem; flex-basis: 2.45rem; }
+  .guarantee-tab-copy { grid-template-columns: auto 1fr; align-items: baseline; column-gap: .6rem; }
+  .guarantee-tab-number { grid-row: 1; }
+  .guarantee-tab-title { grid-row: 1; font-size: .82rem; }
+  .guarantee-tab-summary { grid-column: 2; }
+  .guarantee-panel { padding: 1.15rem; }
+  .guarantee-points { grid-template-columns: minmax(0,1fr); }
+  .guarantee-next { min-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guarantee-tab,.guarantee-progress span { transition: none; }
+  .guarantee-tab:hover { transform: none; }
+}
+
+/* Especialidades: conteúdo técnico detalhado, organizado para leitura rápida no telemóvel. */
+.specialty-task-list { display: grid; gap: .65rem; }
+.specialty-task-list li { position: relative; padding-left: 1.1rem; color: var(--muted-foreground); font-size: .88rem; line-height: 1.5; }
+.specialty-task-list li::before { content: ""; position: absolute; top: .55em; left: 0; width: .38rem; height: .38rem; background: var(--electric); }
+.specialties-option.is-active { border-color: var(--electric); background: rgb(35 145 255 / .12); color: var(--foreground); }
+.specialty-mobile-item.is-active { border-color: var(--electric); }
+.specialty-mobile-trigger { width: 100%; border: 0; background: transparent; text-align: left; }
+.specialty-mobile-content { padding: 1rem 1rem 1.2rem; }
+.specialty-mobile-content h4 { margin-top: 1.2rem; color: var(--electric); font: 700 .7rem var(--font-display); letter-spacing: .15em; text-transform: uppercase; }
+.specialty-mobile-content ul { display: grid; gap: .55rem; margin-top: .75rem; padding: 0 0 0 1rem; list-style: none; }
+.specialty-mobile-content li { position: relative; padding-left: .9rem; color: var(--muted-foreground); font-size: .84rem; line-height: 1.5; }
+.specialty-mobile-content li::before { content: ""; position: absolute; top: .55em; left: 0; width: .35rem; height: .35rem; background: var(--electric); }
+.specialty-context { margin-top: 1rem; border-top: 1px solid rgb(255 255 255 / .1); padding-top: .9rem; font-size: .8rem !important; }
+@media (max-width: 767px) {
+  .specialties-section { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+  .specialty-mobile-item { border-radius: .65rem; }
+  .specialty-mobile-trigger { min-height: 4.65rem; padding: .85rem; }
+  .specialty-mobile-title { font-size: .9rem; }
+  .specialty-mobile-panel { animation: specialty-in .22s ease both; }
+  .specialty-mobile-photo { aspect-ratio: 16 / 9; }
+  .specialty-mobile-content { padding: 1rem; }
+  .specialty-mobile-content p { padding: 0; }
+}
+
+
+/* Garantia — composição editorial mais leve, sem grelha de cartões. */
+.guarantee-layout { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: clamp(1.5rem,4vw,4.5rem); align-items: stretch; }
+.guarantee-list { display: flex; flex-direction: column; border-top: 1px solid rgb(255 255 255 / .14); }
+.guarantee-choice { display: grid; grid-template-columns: 2.5rem minmax(0,1fr) 1.25rem; align-items: center; gap: 1rem; width: 100%; padding: 1.25rem .25rem; border-bottom: 1px solid rgb(255 255 255 / .14); background: transparent; text-align: left; cursor: pointer; transition: padding .2s ease, color .2s ease; }
+.guarantee-choice-number { color: rgb(255 255 255 / .42); font: 700 .75rem var(--font-display); letter-spacing: .12em; transition: color .2s ease; }
+.guarantee-choice-copy { display: grid; gap: .4rem; min-width: 0; }
+.guarantee-choice-title { color: rgb(255 255 255 / .78); font: 700 .95rem/1.3 var(--font-display); text-transform: uppercase; transition: color .2s ease; }
+.guarantee-choice-summary { color: var(--muted-foreground); font-size: .8rem; line-height: 1.45; }
+.guarantee-choice-arrow { color: rgb(255 255 255 / .35); font-size: 1.1rem; transition: color .2s ease, transform .2s ease; }
+.guarantee-choice:hover,.guarantee-choice.is-active { padding-left: .8rem; }
+.guarantee-choice.is-active .guarantee-choice-number,.guarantee-choice.is-active .guarantee-choice-title,.guarantee-choice.is-active .guarantee-choice-arrow,.guarantee-choice:hover .guarantee-choice-arrow { color: var(--electric); }
+.guarantee-choice.is-active .guarantee-choice-title { color: var(--foreground); }
+.guarantee-choice.is-active .guarantee-choice-arrow { transform: translate(2px,-2px); }
+.guarantee-detail-panel { display: flex; flex-direction: column; min-width: 0; padding: clamp(1.4rem,3vw,2.5rem); border: 1px solid rgb(255 255 255 / .13); background: linear-gradient(145deg,rgb(13 19 29 / .86),rgb(5 8 13 / .72)); }
+.guarantee-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.guarantee-detail-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid rgb(35 145 255 / .55); color: var(--electric); }
+.guarantee-detail-icon svg { width: 1.3rem; height: 1.3rem; }
+.guarantee-detail-index { color: var(--electric); font: 700 .62rem var(--font-display); letter-spacing: .16em; }
+.guarantee-detail-points { display: grid; gap: .85rem; }
+.guarantee-detail-points li { display: flex; align-items: flex-start; gap: .75rem; color: var(--foreground); font-size: .85rem; line-height: 1.5; }
+.guarantee-detail-points li span { color: var(--electric); font-weight: 700; }
+.guarantee-detail-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 2rem; }
+.guarantee-detail-footer > span { color: var(--muted-foreground); font: 700 .58rem var(--font-display); letter-spacing: .13em; }
+.guarantee-detail-footer i { color: var(--electric); font-style: normal; }
+.guarantee-detail-footer button { display: inline-flex; align-items: center; gap: .7rem; padding: .65rem 0 .65rem .8rem; color: var(--electric); font: 700 .68rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.guarantee-detail-footer button:hover { color: var(--foreground); }
+@media (max-width: 767px) {
+  .guarantee-layout { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .guarantee-choice { grid-template-columns: 2rem minmax(0,1fr) 1rem; gap: .75rem; padding: 1rem .1rem; }
+  .guarantee-choice-title { font-size: .86rem; }
+  .guarantee-choice-summary { font-size: .76rem; }
+  .guarantee-detail-panel { min-height: 0; padding: 1.25rem; }
+  .guarantee-detail-footer { align-items: flex-end; padding-top: 1.5rem; }
+  .guarantee-detail-footer > span { max-width: 9rem; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guarantee-choice,.guarantee-choice-number,.guarantee-choice-title,.guarantee-choice-arrow { transition: none; }
+}
+
+/* Garantia em mobile: quatro opções compactas numa grelha, sem lista comprida. */
+@media (max-width: 767px) {
+  .guarantee-layout { gap: 1.15rem; }
+  .guarantee-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; border: 0; }
+  .guarantee-choice {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
+    gap: .65rem; min-height: 7.4rem; padding: .85rem;
+    border: 1px solid rgb(255 255 255 / .14); border-radius: .55rem;
+    background: rgb(12 17 25 / .72);
+  }
+  .guarantee-choice:hover,.guarantee-choice.is-active { padding: .85rem; }
+  .guarantee-choice-number { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+  .guarantee-choice-number::after { content: "↗"; color: var(--electric); font-size: 1rem; }
+  .guarantee-choice-title { display: block; font-size: .78rem; line-height: 1.3; }
+  .guarantee-choice-summary,.guarantee-choice-arrow { display: none; }
+  .guarantee-choice.is-active { border-color: var(--electric); background: rgb(16 47 75 / .55); }
+  .guarantee-detail-panel { padding: 1.1rem; }
+  .guarantee-detail-heading { align-items: center; }
+  .guarantee-detail-icon { width: 2.5rem; height: 2.5rem; }
+  .guarantee-detail-index { font-size: .56rem; }
+  .guarantee-detail-panel h3 { margin-top: 1rem; font-size: 1.35rem; }
+  .guarantee-detail-panel > p { margin-top: .7rem; font-size: .86rem; }
+  .guarantee-detail-points { gap: .65rem; margin-top: 1.15rem; }
+  .guarantee-detail-points li { font-size: .8rem; }
+  .guarantee-detail-footer { padding-top: 1.2rem; }
+}
+
+/* Garantia: acordeão vertical, com conteúdo expandido no próprio compromisso. */
+.guarantee-accordion { max-width: 58rem; margin-left: auto; margin-right: auto; border-top: 1px solid rgb(255 255 255 / .14); }
+.guarantee-accordion-item { border-bottom: 1px solid rgb(255 255 255 / .14); }
+.guarantee-accordion-trigger { display: grid; width: 100%; grid-template-columns: 2.5rem 3rem minmax(0,1fr) 2rem; align-items: center; gap: 1rem; padding: 1.2rem .75rem; text-align: left; }
+.guarantee-accordion-number { color: var(--electric); font: 700 .72rem var(--font-display); letter-spacing: .12em; }
+.guarantee-accordion-icon { display: grid; width: 2.8rem; height: 2.8rem; place-items: center; border: 1px solid rgb(35 145 255 / .4); color: var(--electric); }
+.guarantee-accordion-icon svg { width: 1.2rem; height: 1.2rem; }
+.guarantee-accordion-label { display: grid; gap: .35rem; min-width: 0; }
+.guarantee-accordion-label strong { font: 700 .95rem/1.3 var(--font-display); text-transform: uppercase; }
+.guarantee-accordion-label small { color: var(--muted-foreground); font-size: .8rem; line-height: 1.4; }
+.guarantee-accordion-toggle { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid rgb(255 255 255 / .2); color: var(--electric); font-size: 1.2rem; }
+.guarantee-accordion-item.is-open .guarantee-accordion-trigger { background: linear-gradient(90deg,rgb(35 145 255 / .09),transparent 80%); }
+.guarantee-accordion-item.is-open .guarantee-accordion-toggle { border-color: var(--electric); background: var(--electric); color: #05080e; }
+.guarantee-accordion-content { margin: 0 3.75rem 1.5rem 6.25rem; padding: 0 1rem 0 1.1rem; border-left: 2px solid var(--electric); animation: specialty-in .2s ease both; }
+.guarantee-accordion-content p { max-width: 48rem; color: var(--muted-foreground); font-size: .9rem; line-height: 1.7; }
+.guarantee-accordion-content ul { display: grid; gap: .65rem; margin-top: 1rem; }
+.guarantee-accordion-content li { position: relative; padding-left: 1rem; color: var(--foreground); font-size: .84rem; line-height: 1.5; }
+.guarantee-accordion-content li::before { position: absolute; left: 0; color: var(--electric); content: "•"; }
+@media (max-width: 767px) {
+  .guarantee-section { padding-top: 3rem; padding-bottom: 3rem; }
+  .guarantee-accordion { margin-top: 1.75rem; }
+  .guarantee-accordion-trigger { grid-template-columns: 1.7rem 2.5rem minmax(0,1fr) 1.8rem; gap: .65rem; padding: 1rem .25rem; }
+  .guarantee-accordion-icon { width: 2.35rem; height: 2.35rem; }
+  .guarantee-accordion-label strong { font-size: .8rem; }
+  .guarantee-accordion-label small { font-size: .72rem; }
+  .guarantee-accordion-toggle { width: 1.75rem; height: 1.75rem; }
+  .guarantee-accordion-content { margin: 0 .25rem 1.25rem 3.15rem; padding-left: .85rem; }
+  .guarantee-accordion-content p { font-size: .82rem; }
+  .guarantee-accordion-content li { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) { .guarantee-accordion-content { animation: none; } }
+
+/* Serviços: fundir a fotografia com o fundo preto de Próximos Passos. */
+#especialidades {
+  background: #0b0f16 !important;
+}
+#especialidades .specialties-backdrop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%) !important;
+}
+#especialidades .specialties-backdrop .section-photo-shade {
+  background:
+    linear-gradient(to bottom, transparent 48%, rgb(5 5 5 / .55) 76%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(0 0 0 / .42), rgb(0 0 0 / .24) 52%, rgb(0 0 0 / .44)) !important;
+}
+
+/* Fotografias das secções: transição suave para o fundo, sem alterar a imagem hero. */
+.section-photo:not(.hero-photo) .section-photo-shade {
+  background:
+    linear-gradient(180deg, #0b0f16 0%, rgb(11 15 22 / .12) 22%, transparent 42%, transparent 62%, rgb(11 15 22 / .18) 78%, #0b0f16 100%),
+    linear-gradient(90deg, rgb(11 15 22 / .58) 0%, transparent 24%, transparent 76%, rgb(11 15 22 / .58) 100%) !important;
+}
+
+/* Globo: recuperar o ambiente escuro original, apenas com um ligeiro tom azul-acinzentado. */
+.map-stage::before {
+  background: radial-gradient(closest-side, #080b10 62%, rgb(8 11 16 / .6) 80%, transparent 100%);
+}
+.commit-stage {
+  background: linear-gradient(180deg, #080b10 0%, #080b10 82%, transparent 100%);
+}
+.commit-stage::before {
+  background: linear-gradient(180deg, transparent, #080b10);
+}
+
+
+
+/* Transições das fotografias entre secções: manter o preto texturizado como fundo. */
+#recrutamento > .section-photo {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 18%,
+    #000 78%,
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 18%,
+    #000 78%,
+    transparent 100%
+  ) !important;
+}
+
+#especialidades {
+  background: #050505 !important;
+}
+#especialidades .specialties-backdrop {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 62%,
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 62%,
+    transparent 100%
+  ) !important;
+}
+#especialidades .specialties-backdrop .section-photo-shade {
+  background:
+    linear-gradient(
+      to bottom,
+      #050505 0%,
+      rgb(5 5 5 / .72) 12%,
+      transparent 30%,
+      transparent 55%,
+      rgb(5 5 5 / .58) 78%,
+      #050505 100%
+    ),
+    linear-gradient(90deg, rgb(0 0 0 / .42), rgb(0 0 0 / .24) 52%, rgb(0 0 0 / .44)) !important;
+}
+
+/* O final dos Serviços dissolve gradualmente no fundo de Próximos Passos. */
+#contacto {
+  position: relative;
+  background: #050505;
+}
